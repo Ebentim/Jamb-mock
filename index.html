@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB — Joint Admissions and Matriculation Board</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Merriweather:wght@400;700;900&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --green:#006837; --green2:#009a4e; --green3:#e6f4ed; --green4:#00532c;
+  --yellow:#ffd700; --yellow2:#e6b800; --yellow3:#fffde7;
+  --red:#c0392b; --red2:#fdecea; --red3:#a93226;
+  --blue:#1a5276; --blue2:#2980b9; --blue3:#eaf4fb;
+  --white:#ffffff; --off:#f7f9fc; --grey:#e8ecf0; --grey2:#c8d0da; --grey3:#8a9ab0;
+  --dark:#0d1b2a; --text:#1e2d3d; --mid:#4a5f74;
+  --shadow:0 4px 24px rgba(0,0,0,0.10);
+  --shadow2:0 2px 10px rgba(0,0,0,0.08);
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Nunito',sans-serif;color:var(--text);background:var(--off)}
+button{font-family:'Nunito',sans-serif;cursor:pointer}
+input{font-family:'Nunito',sans-serif}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;min-height:100vh;animation:fadeIn .35s ease}
+.page.active{display:flex;flex-direction:column}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════
+   PAGE 1 — HOMEPAGE
+═══════════════════════════════════════ */
+#page-home{background:var(--dark)}
+
+.home-nav{
+  background:var(--green4);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  border-bottom:3px solid var(--yellow);
+}
+.home-nav .logo{display:flex;align-items:center;gap:12px}
+.home-nav .logo .emblem{font-size:32px}
+.home-nav .logo .brand{color:white;font-family:'Merriweather',serif;font-weight:900;font-size:1.1rem;line-height:1.2}
+.home-nav .logo .brand span{color:var(--yellow);display:block;font-size:.7rem;font-weight:400;letter-spacing:2px;font-family:'Nunito',sans-serif}
+.home-nav .nav-links{display:flex;gap:28px}
+.home-nav .nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;font-weight:700;letter-spacing:.5px;transition:.2s}
+.home-nav .nav-links a:hover{color:var(--yellow)}
+.home-nav .nav-btn{
+  background:var(--yellow);color:var(--green4);
+  border:none;padding:9px 22px;border-radius:6px;
+  font-weight:800;font-size:.85rem;letter-spacing:.5px;
+  transition:.2s;
+}
+.home-nav .nav-btn:hover{background:var(--yellow2)}
+
+.hero{
+  flex:1;
+  background:linear-gradient(135deg,var(--green4) 0%,#003d1f 50%,#001a0d 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:60px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner{max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-text h1{font-family:'Merriweather',serif;color:white;font-size:2.6rem;line-height:1.25;margin-bottom:16px}
+.hero-text h1 span{color:var(--yellow)}
+.hero-text p{color:rgba(255,255,255,.75);font-size:1rem;line-height:1.7;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-hero-primary{background:var(--yellow);color:var(--green4);border:none;padding:14px 32px;border-radius:8px;font-weight:800;font-size:.95rem;transition:.2s}
+.btn-hero-primary:hover{background:var(--yellow2);transform:translateY(-1px)}
+.btn-hero-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,.4);padding:14px 32px;border-radius:8px;font-weight:700;font-size:.95rem;transition:.2s}
+.btn-hero-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+
+.hero-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:32px;backdrop-filter:blur(10px);
+}
+.hero-card h3{color:var(--yellow);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-weight:800}
+.exam-info-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.exam-info-list li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font-size:.9rem}
+.exam-info-list li .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex-shrink:0}
+
+.stats-bar{
+  background:var(--green);
+  padding:20px 48px;
+  display:flex;justify-content:center;gap:60px;
+  border-top:3px solid var(--yellow);
+}
+.stat-item{text-align:center;color:white}
+.stat-item .n{font-family:'Merriweather',serif;font-size:1.8rem;font-weight:900;color:var(--yellow)}
+.stat-item .l{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;opacity:.8;margin-top:2px}
+
+.notice-bar{
+  background:var(--yellow);color:var(--green4);
+  padding:10px 48px;font-size:.82rem;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 2 — LOGIN
+═══════════════════════════════════════ */
+#page-login{background:var(--off);align-items:stretch}
+
+.login-header{
+  background:var(--green4);color:white;
+  padding:0 32px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:3px solid var(--yellow);
+}
+.login-header .logo-sm{display:flex;align-items:center;gap:10px;font-family:'Merriweather',serif;font-weight:900;font-size:1rem}
+.login-header .logo-sm span{color:var(--yellow)}
+
+.login-body{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;
+}
+.login-left{
+  background:linear-gradient(160deg,var(--green4),#003d1f);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:48px;gap:32px;
+  position:relative;overflow:hidden;
+}
+.login-left::before{content:'🦅';position:absolute;font-size:220px;opacity:.05;right:-20px;bottom:-20px}
+.login-left h2{font-family:'Merriweather',serif;color:white;font-size:2rem;text-align:center;line-height:1.3}
+.login-left h2 span{color:var(--yellow)}
+.login-left p{color:rgba(255,255,255,.7);text-align:center;line-height:1.7;font-size:.92rem;max-width:340px}
+.login-steps{list-style:none;display:flex;flex-direction:column;gap:16px;max-width:340px;width:100%}
+.login-steps li{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.85);font-size:.88rem}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--green4);font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.login-right{display:flex;align-items:center;justify-content:center;padding:48px;background:white}
+.login-form-box{width:100%;max-width:420px}
+.login-form-box .form-title{font-family:'Merriweather',serif;font-size:1.6rem;color:var(--green4);margin-bottom:4px}
+.login-form-box .form-sub{color:var(--mid);font-size:.88rem;margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.82rem;font-weight:800;color:var(--text);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select{
+  width:100%;padding:13px 16px;border:2px solid var(--grey);border-radius:8px;
+  font-size:.95rem;font-family:'Nunito',sans-serif;color:var(--text);
+  transition:.2s;background:var(--off);
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--green2);background:white}
+.captcha-box{
+  background:var(--off);border:2px solid var(--grey);border-radius:8px;
+  padding:16px;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.captcha-box .captcha-left{display:flex;align-items:center;gap:10px}
+.captcha-checkbox{width:20px;height:20px;accent-color:var(--green)}
+.captcha-text{font-size:.85rem;color:var(--mid);font-weight:600}
+.captcha-logo{font-size:1.5rem}
+.btn-login{
+  width:100%;background:var(--green);color:white;border:none;
+  padding:15px;border-radius:8px;font-weight:800;font-size:1rem;
+  transition:.2s;margin-bottom:14px;
+}
+.btn-login:hover{background:var(--green2)}
+.login-note{font-size:.78rem;color:var(--mid);text-align:center;line-height:1.6}
+.login-note a{color:var(--green);font-weight:700}
+
+/* ═══════════════════════════════════════
+   PAGE 3 — VERIFICATION / PROFILE CONFIRM
+═══════════════════════════════════════ */
+#page-verify{background:var(--off);align-items:stretch}
+
+.verify-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:32px}
+.verify-card{background:white;border-radius:16px;box-shadow:var(--shadow);max-width:700px;width:100%;overflow:hidden}
+.verify-card .vc-header{
+  background:var(--green);color:white;padding:20px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.verify-card .vc-header h2{font-family:'Merriweather',serif;font-size:1.2rem}
+.verify-card .vc-header .status-badge{background:var(--yellow);color:var(--green4);font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:99px;letter-spacing:.5px}
+.vc-body{padding:32px}
+.candidate-profile{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.profile-photo{
+  width:140px;height:170px;border-radius:8px;
+  background:linear-gradient(135deg,var(--green3),var(--green));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--green);font-size:4rem;
+  position:relative;
+}
+.profile-photo .photo-label{position:absolute;bottom:0;left:0;right:0;background:var(--green);color:white;font-size:.65rem;font-weight:800;text-align:center;padding:4px;letter-spacing:.5px}
+.profile-details{}
+.profile-details h3{font-family:'Merriweather',serif;font-size:1.3rem;color:var(--green4);margin-bottom:12px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-item .dl{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--grey3);font-weight:800;margin-bottom:2px}
+.detail-item .dv{font-size:.9rem;font-weight:700;color:var(--text)}
+.subjects-section{background:var(--green3);border-radius:10px;padding:18px 20px;margin-bottom:24px}
+.subjects-section h4{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--green);font-weight:800;margin-bottom:12px}
+.subjects-list{display:flex;gap:10px;flex-wrap:wrap}
+.subj-chip{background:var(--green);color:white;padding:6px 16px;border-radius:99px;font-size:.82rem;font-weight:700}
+.instr-section{background:#fff8e1;border:1px solid var(--yellow2);border-radius:10px;padding:18px 20px;margin-bottom:24px}
+.instr-section h4{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--yellow2);font-weight:800;margin-bottom:10px}
+.instr-section ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.instr-section ul li{font-size:.85rem;color:var(--text);display:flex;gap:8px}
+.instr-section ul li::before{content:'•';color:var(--yellow2);font-weight:900}
+.vc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--grey)}
+.confirm-check{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mid)}
+.confirm-check input{width:18px;height:18px;accent-color:var(--green)}
+.btn-proceed{background:var(--green);color:white;border:none;padding:13px 36px;border-radius:8px;font-weight:800;font-size:.95rem;transition:.2s}
+.btn-proceed:hover{background:var(--green2)}
+.btn-proceed:disabled{background:var(--grey2);cursor:not-allowed}
+
+/* ═══════════════════════════════════════
+   PAGE 4 — INSTRUCTIONS
+═══════════════════════════════════════ */
+#page-instructions{background:var(--off)}
+.instr-page-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:32px}
+.instr-page-card{background:white;border-radius:16px;box-shadow:var(--shadow);max-width:750px;width:100%;overflow:hidden}
+.ipc-header{background:var(--green4);color:white;padding:22px 32px}
+.ipc-header h2{font-family:'Merriweather',serif;font-size:1.3rem;margin-bottom:4px}
+.ipc-header p{font-size:.82rem;opacity:.75}
+.ipc-body{padding:32px}
+.instr-block{margin-bottom:28px}
+.instr-block h3{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);font-weight:800;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--green3)}
+.instr-block ol,.instr-block ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.instr-block li{display:flex;gap:12px;font-size:.88rem;line-height:1.6;color:var(--text)}
+.instr-block li .li-num{width:24px;height:24px;border-radius:50%;background:var(--green);color:white;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.instr-block li .li-dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:7px}
+.warning-box{background:#fef3cd;border:1px solid #ffc107;border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;font-size:.85rem;margin-bottom:24px}
+.warning-box .wi{font-size:1.2rem}
+.ipc-footer{padding:20px 32px;border-top:1px solid var(--grey);display:flex;align-items:center;justify-content:space-between;background:var(--off)}
+.time-display{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mid)}
+.time-display strong{color:var(--green);font-size:1rem}
+.agree-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.agree-row input{width:16px;height:16px;accent-color:var(--green)}
+.btn-start{background:var(--red);color:white;border:none;padding:13px 36px;border-radius:8px;font-weight:800;font-size:.95rem;transition:.2s}
+.btn-start:hover{background:var(--red3)}
+.btn-start:disabled{background:var(--grey2);cursor:not-allowed}
+
+/* ═══════════════════════════════════════
+   PAGE 5 — EXAM CBT
+═══════════════════════════════════════ */
+#page-exam{background:var(--grey);flex-direction:column}
+
+.exam-header{
+  background:var(--green4);color:white;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:0 20px;height:58px;
+  border-bottom:3px solid var(--yellow);position:sticky;top:0;z-index:200;
+}
+.eh-left{display:flex;align-items:center;gap:10px}
+.eh-logo{font-size:22px}
+.eh-brand{font-family:'Merriweather',serif;font-weight:900;font-size:.95rem;color:white}
+.eh-brand span{color:var(--yellow)}
+.eh-center{}
+.eh-timer{
+  background:var(--yellow);color:var(--green4);
+  font-family:'Roboto Mono',monospace;font-weight:700;font-size:1.25rem;
+  padding:6px 22px;border-radius:8px;letter-spacing:3px;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);transition:.3s;
+}
+.eh-timer.warn{background:#ff9800;color:white}
+.eh-timer.danger{background:var(--red);color:white;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.eh-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.candidate-chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;padding:4px 12px;font-size:.78rem;color:rgba(255,255,255,.9);
+  font-weight:700;
+}
+
+.subject-bar{
+  background:white;border-bottom:2px solid var(--grey);
+  display:flex;align-items:center;padding:0 20px;
+  position:sticky;top:58px;z-index:150;
+  box-shadow:0 1px 6px rgba(0,0,0,.06);
+}
+.subj-tab{
+  padding:13px 24px;font-weight:800;font-size:.85rem;cursor:pointer;
+  border-bottom:3px solid transparent;color:var(--mid);transition:.2s;
+  white-space:nowrap;
+}
+.subj-tab:hover{color:var(--green)}
+.subj-tab.active{color:var(--green);border-bottom-color:var(--green)}
+.subj-tab .sc{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--grey);color:var(--mid);
+  font-size:.68rem;font-weight:800;width:20px;height:20px;border-radius:50%;margin-left:6px;
+  transition:.2s;
+}
+.subj-tab.active .sc{background:var(--green);color:white}
+
+.exam-body{
+  flex:1;display:grid;grid-template-columns:1fr 280px;
+  gap:16px;padding:16px;max-width:1280px;width:100%;margin:0 auto;
+  align-items:start;
+}
+
+/* Question Card */
+.q-card{background:white;border-radius:12px;box-shadow:var(--shadow2);padding:28px 32px}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.q-pill{background:var(--green);color:white;font-size:.75rem;font-weight:800;padding:4px 14px;border-radius:99px;letter-spacing:.5px}
+.q-subj-tag{background:var(--green3);color:var(--green);font-size:.73rem;font-weight:800;padding:3px 10px;border-radius:6px;letter-spacing:.5px;text-transform:uppercase}
+.q-body{font-size:1rem;font-weight:600;line-height:1.75;color:var(--text);margin-bottom:26px}
+.q-body .math{font-family:'Roboto Mono',monospace;color:var(--green);background:var(--green3);padding:1px 6px;border-radius:4px;font-size:.92rem}
+
+.options-list{display:flex;flex-direction:column;gap:11px}
+.opt{
+  display:flex;align-items:center;gap:14px;padding:13px 18px;
+  border:2px solid var(--grey);border-radius:10px;cursor:pointer;
+  font-size:.93rem;font-weight:600;transition:.15s;
+  position:relative;
+}
+.opt:hover:not(.disabled){border-color:var(--green2);background:var(--green3)}
+.opt.selected{border-color:var(--green);background:var(--green3)}
+.opt.selected .opt-l{background:var(--green);color:white}
+.opt.correct{border-color:#27ae60;background:#eafaf1}
+.opt.correct .opt-l{background:#27ae60;color:white}
+.opt.wrong{border-color:var(--red);background:var(--red2)}
+.opt.wrong .opt-l{background:var(--red);color:white}
+.opt.disabled{cursor:default}
+.opt-l{
+  min-width:30px;height:30px;border-radius:50%;background:var(--grey);
+  color:var(--green4);font-weight:800;font-size:.82rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;
+}
+
+.exp-box{
+  margin-top:18px;padding:14px 18px;
+  background:#fffde7;border-left:4px solid var(--yellow2);
+  border-radius:0 8px 8px 0;font-size:.85rem;line-height:1.65;
+  display:none;
+}
+.exp-box.show{display:block}
+
+.q-nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:24px;flex-wrap:wrap;gap:10px}
+.btn-nav{padding:10px 22px;border-radius:8px;font-weight:800;font-size:.85rem;border:2px solid transparent;transition:.15s}
+.btn-prev2{background:white;border-color:var(--grey);color:var(--mid)}
+.btn-prev2:hover{border-color:var(--green);color:var(--green)}
+.btn-next2{background:var(--green);color:white;border-color:var(--green)}
+.btn-next2:hover{background:var(--green2)}
+.btn-flag2{background:white;border-color:#e67e22;color:#e67e22;font-size:.8rem;padding:8px 16px}
+.btn-flag2.on{background:#e67e22;color:white}
+.btn-end{background:var(--red);color:white;border-color:var(--red)}
+.btn-end:hover{background:var(--red3)}
+
+/* Sidebar */
+.side-panel{display:flex;flex-direction:column;gap:14px}
+
+.side-card{background:white;border-radius:12px;box-shadow:var(--shadow2);padding:18px}
+.side-card h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--grey3);font-weight:800;margin-bottom:14px}
+
+.progress-wrap{margin-bottom:14px}
+.progress-bar{height:8px;border-radius:99px;background:var(--grey);overflow:hidden;margin:4px 0 2px}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--green2));transition:.4s}
+.progress-nums{display:flex;justify-content:space-between;font-size:.72rem;color:var(--grey3);font-weight:700}
+
+.mini-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.ms{text-align:center;background:var(--off);border-radius:8px;padding:10px 4px}
+.ms .mv{font-size:1.3rem;font-weight:900}
+.ms .ml{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--grey3);margin-top:1px;font-weight:700}
+
+.legend-list{display:flex;flex-direction:column;gap:6px}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--mid)}
+.leg-box{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+.q-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.qb{
+  aspect-ratio:1;border-radius:6px;border:none;font-weight:800;font-size:.75rem;
+  cursor:pointer;background:var(--grey);color:var(--mid);transition:.15s;font-family:'Nunito',sans-serif;
+}
+.qb:hover{transform:scale(1.12)}
+.qb.cur{background:var(--yellow);color:var(--green4);box-shadow:0 2px 8px rgba(255,215,0,.4)}
+.qb.ans{background:var(--green);color:white}
+.qb.flg{background:#e67e22;color:white}
+
+/* ═══════════════════════════════════════
+   PAGE 6 — SUBMIT CONFIRM / RESULT
+═══════════════════════════════════════ */
+#page-result{background:var(--off)}
+.result-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:32px}
+.result-card{background:white;border-radius:16px;box-shadow:var(--shadow);max-width:800px;width:100%;overflow:hidden}
+.rc-header{background:var(--green4);padding:24px 36px;text-align:center}
+.rc-header .rch-logo{font-size:2rem;margin-bottom:6px}
+.rc-header h2{font-family:'Merriweather',serif;color:white;font-size:1.4rem;margin-bottom:4px}
+.rc-header p{color:rgba(255,255,255,.7);font-size:.85rem}
+.rc-body{padding:36px}
+.score-hero{text-align:center;margin-bottom:32px}
+.score-circle{
+  width:140px;height:140px;border-radius:50%;
+  border:8px solid var(--green);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 16px;background:var(--green3);
+}
+.score-circle .sc-val{font-family:'Merriweather',serif;font-size:2.4rem;font-weight:900;color:var(--green4);line-height:1}
+.score-circle .sc-max{font-size:.75rem;color:var(--mid);font-weight:700}
+.score-label{font-size:.85rem;color:var(--mid);margin-bottom:4px}
+.score-grade{display:inline-block;padding:4px 20px;border-radius:99px;font-weight:800;font-size:.88rem;margin-top:6px}
+.grade-A{background:#e8f8f0;color:#27ae60}
+.grade-B{background:var(--blue3);color:var(--blue2)}
+.grade-C{background:#fff8e1;color:#f39c12}
+.grade-F{background:var(--red2);color:var(--red)}
+.score-bar-row{margin-bottom:32px}
+.sb-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--mid);margin-bottom:5px}
+.sb{height:14px;border-radius:99px;background:var(--grey);overflow:hidden;margin-bottom:12px}
+.sbf{height:100%;border-radius:99px}
+.sbf-m{background:linear-gradient(90deg,var(--green),var(--green2))}
+.sbf-c{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.sg{background:var(--off);border-radius:10px;padding:14px;text-align:center}
+.sg .sgv{font-size:1.6rem;font-weight:900;color:var(--green4)}
+.sg .sgl{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--grey3);margin-top:2px;font-weight:700}
+.performance-msg{
+  background:var(--green3);border:1px solid var(--green2);
+  border-radius:10px;padding:18px 22px;text-align:center;margin-bottom:24px;
+}
+.performance-msg .pm-icon{font-size:2rem;margin-bottom:8px}
+.performance-msg h3{color:var(--green4);font-family:'Merriweather',serif;font-size:1.1rem;margin-bottom:4px}
+.performance-msg p{color:var(--mid);font-size:.88rem;line-height:1.6}
+.rc-footer{padding:20px 36px;border-top:1px solid var(--grey);display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-review{background:var(--blue2);color:white;border:none;padding:12px 28px;border-radius:8px;font-weight:800;font-size:.88rem;transition:.2s}
+.btn-review:hover{background:var(--blue)}
+.btn-retry{background:var(--green);color:white;border:none;padding:12px 28px;border-radius:8px;font-weight:800;font-size:.88rem;transition:.2s}
+.btn-retry:hover{background:var(--green2)}
+.btn-home2{background:white;color:var(--mid);border:2px solid var(--grey);padding:12px 28px;border-radius:8px;font-weight:800;font-size:.88rem;transition:.2s}
+.btn-home2:hover{border-color:var(--green);color:var(--green)}
+
+/* Modal overlay */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal-box{background:white;border-radius:16px;padding:36px 40px;max-width:460px;width:90%;text-align:center;animation:pop .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box .mi{font-size:3rem;margin-bottom:12px}
+.modal-box h2{font-family:'Merriweather',serif;font-size:1.3rem;margin-bottom:8px}
+.modal-box p{color:var(--mid);font-size:.9rem;line-height:1.6;margin-bottom:24px}
+.modal-btns{display:flex;gap:12px;justify-content:center}
+.mb-cancel{background:white;border:2px solid var(--grey);color:var(--mid);padding:11px 24px;border-radius:8px;font-weight:800;font-size:.88rem}
+.mb-confirm{background:var(--red);color:white;border:none;padding:11px 24px;border-radius:8px;font-weight:800;font-size:.88rem}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .login-body{grid-template-columns:1fr}
+  .login-left{display:none}
+  .candidate-profile{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .exam-body{grid-template-columns:1fr}
+  .side-panel{display:none}
+  .score-grid{grid-template-columns:1fr 1fr}
+}
+
+/* Loader */
+.loader-overlay{position:fixed;inset:0;background:var(--green4);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.loader-overlay.hidden{display:none}
+.loader-logo{font-size:4rem;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{from{transform:scale(.9)}to{transform:scale(1.1)}}
+.loader-text{color:white;font-family:'Merriweather',serif;font-size:1.2rem}
+.loader-bar{width:220px;height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.loader-fill{height:100%;background:var(--yellow);border-radius:99px;animation:load 1.8s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+.loader-sub{color:rgba(255,255,255,.6);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-logo">🦅</div>
+  <div class="loader-text">Joint Admissions and Matriculation Board</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-sub">Loading secure examination portal...</div>
+</div>
+
+<!-- ═══ PAGE 1: HOMEPAGE ═══ -->
+<div class="page" id="page-home">
+  <nav class="home-nav">
+    <div class="logo">
+      <div class="emblem">🦅</div>
+      <div class="brand">JAMB <span>Joint Admissions and Matriculation Board</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Results</a>
+      <a href="#">Resources</a>
+      <a href="#">News</a>
+    </div>
+    <button class="nav-btn" onclick="goTo('login')">Candidate Login →</button>
+  </nav>
+
+  <div class="notice-bar">
+    📢 &nbsp;IMPORTANT: 2025 UTME Computer-Based Test is ongoing. Report any technical issues immediately to the nearest JAMB official.
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>2025 UTME <span>Computer-Based</span> Test Portal</h1>
+        <p>Welcome to the official JAMB CBT examination portal. Candidates are advised to read all instructions carefully before proceeding. Ensure your registration number and credentials are correct before logging in.</p>
+        <div class="hero-btns">
+          <button class="btn-hero-primary" onclick="goTo('login')">Login to Exam Portal</button>
+          <button class="btn-hero-outline" onclick="alert('Check results at: results.jamb.gov.ng')">Check Results</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>📋 Exam Information</h3>
+        <ul class="exam-info-list">
+          <li><div class="dot"></div> 2025 UTME — Ongoing (Jan–Mar 2025)</li>
+          <li><div class="dot"></div> Duration: 1 hour 30 minutes (120 mins for special needs)</li>
+          <li><div class="dot"></div> Total Questions: 180 (4 subjects × 40 each)</li>
+          <li><div class="dot"></div> Maximum Score: 400 marks</li>
+          <li><div class="dot"></div> Minimum Score for consideration: 140+</li>
+          <li><div class="dot"></div> No negative marking</li>
+          <li><div class="dot"></div> Each correct answer: 1 mark</li>
+          <li><div class="dot"></div> English Language is compulsory for all candidates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="n">1.97M</div><div class="l">Registered Candidates</div></div>
+    <div class="stat-item"><div class="n">812</div><div class="l">CBT Centres Nationwide</div></div>
+    <div class="stat-item"><div class="n">36</div><div class="l">States + FCT</div></div>
+    <div class="stat-item"><div class="n">2,150+</div><div class="l">Partner Institutions</div></div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 2: LOGIN ═══ -->
+<div class="page" id="page-login">
+  <div class="login-header">
+    <div class="logo-sm">🦅 &nbsp;JAMB <span>&nbsp;CBT Portal</span></div>
+    <div style="font-size:.78rem;color:rgba(255,255,255,.6)">🔒 Secure Session &nbsp;|&nbsp; 2025 UTME</div>
+  </div>
+  <div class="login-body">
+    <div class="login-left">
+      <h2>JAMB <span>UTME</span> 2025 Examination</h2>
+      <p>Use your registration number and the profile code sent to your registered phone number to access the examination.</p>
+      <ul class="login-steps">
+        <li><div class="step-num">1</div> Enter your JAMB Registration Number</li>
+        <li><div class="step-num">2</div> Enter your 4-digit Profile Code</li>
+        <li><div class="step-num">3</div> Verify your biometric / photo</li>
+        <li><div class="step-num">4</div> Confirm your exam details</li>
+        <li><div class="step-num">5</div> Read instructions and begin exam</li>
+      </ul>
+    </div>
+    <div class="login-right">
+      <div class="login-form-box">
+        <div class="form-title">Candidate Login</div>
+        <div class="form-sub">Enter your credentials to access the examination portal</div>
+
+        <div class="form-group">
+          <label>JAMB Registration Number</label>
+          <input type="text" id="regInput" placeholder="e.g. 20251234567AB" maxlength="14" value="20251234567AB">
+        </div>
+        <div class="form-group">
+          <label>Profile Code (4-digit PIN)</label>
+          <input type="password" id="pinInput" placeholder="Enter 4-digit code" maxlength="4" value="1234">
+        </div>
+        <div class="form-group">
+          <label>Exam State</label>
+          <select>
+            <option>Oyo State</option>
+            <option>Lagos State</option>
+            <option>Abuja (FCT)</option>
+            <option>Kano State</option>
+            <option>Rivers State</option>
+          </select>
+        </div>
+        <div class="captcha-box">
+          <div class="captcha-left">
+            <input type="checkbox" class="captcha-checkbox" id="captchaCheck">
+            <span class="captcha-text">I am not a robot</span>
+          </div>
+          <div class="captcha-logo">🛡️</div>
+        </div>
+        <button class="btn-login" onclick="doLogin()">Login to Examination Portal →</button>
+        <div class="login-note">
+          Having issues? Contact your exam centre supervisor or call <a href="#">0700-CALL-JAMB</a><br>
+          This is a secure, proctored examination session.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 3: VERIFY PROFILE ═══ -->
+<div class="page" id="page-verify">
+  <div class="login-header">
+    <div class="logo-sm">🦅 &nbsp;JAMB <span>&nbsp;CBT Portal</span></div>
+    <div style="font-size:.78rem;color:rgba(255,255,255,.6)">Step 2 of 4 — Identity Verification</div>
+  </div>
+  <div class="verify-wrap">
+    <div class="verify-card">
+      <div class="vc-header">
+        <h2>Candidate Profile Verification</h2>
+        <span class="status-badge">✓ BIOMETRIC MATCHED</span>
+      </div>
+      <div class="vc-body">
+        <div class="candidate-profile">
+          <div class="profile-photo">
+            👤
+            <div class="photo-label">CANDIDATE PHOTO</div>
+          </div>
+          <div class="profile-details">
+            <h3>ADEYEMI OLUWASEUN TAIWO</h3>
+            <div class="detail-grid">
+              <div class="detail-item"><div class="dl">Reg. Number</div><div class="dv">20251234567AB</div></div>
+              <div class="detail-item"><div class="dl">Date of Birth</div><div class="dv">15-Mar-2007</div></div>
+              <div class="detail-item"><div class="dl">Gender</div><div class="dv">Female</div></div>
+              <div class="detail-item"><div class="dl">State of Origin</div><div class="dv">Oyo State</div></div>
+              <div class="detail-item"><div class="dl">Exam Centre</div><div class="dv">Ibadan CBT Centre 3</div></div>
+              <div class="detail-item"><div class="dl">Seat Number</div><div class="dv">A-047</div></div>
+              <div class="detail-item"><div class="dl">Exam Date</div><div class="dv">Monday, 30 Mar 2025</div></div>
+              <div class="detail-item"><div class="dl">Session</div><div class="dv">08:00 AM — 09:30 AM</div></div>
+              <div class="detail-item"><div class="dl">First Choice</div><div class="dv">University of Ibadan</div></div>
+              <div class="detail-item"><div class="dl">Course</div><div class="dv">Medicine and Surgery</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subjects-section">
+          <h4>📚 Registered Subjects (2025 UTME)</h4>
+          <div class="subjects-list">
+            <span class="subj-chip">English Language</span>
+            <span class="subj-chip">Mathematics</span>
+            <span class="subj-chip">Chemistry</span>
+            <span class="subj-chip">Biology</span>
+          </div>
+        </div>
+
+        <div class="instr-section">
+          <h4>⚠️ Important Notice</h4>
+          <ul>
+            <li>Confirm that your photo and details above are correct before proceeding.</li>
+            <li>If any information is incorrect, alert the supervisor immediately.</li>
+            <li>Proceeding means you accept the details as displayed above.</li>
+            <li>You will be examined on the subjects listed — no changes are allowed at this stage.</li>
+          </ul>
+        </div>
+
+        <div class="vc-footer">
+          <label class="confirm-check">
+            <input type="checkbox" id="profileConfirm"> &nbsp;I confirm that the above details are correct and belong to me.
+          </label>
+          <button class="btn-proceed" id="proceedBtn" disabled onclick="goTo('instructions')">Proceed to Instructions →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 4: INSTRUCTIONS ═══ -->
+<div class="page" id="page-instructions">
+  <div class="login-header">
+    <div class="logo-sm">🦅 &nbsp;JAMB <span>&nbsp;CBT Portal</span></div>
+    <div style="font-size:.78rem;color:rgba(255,255,255,.6)">Step 3 of 4 — Examination Instructions</div>
+  </div>
+  <div class="instr-page-wrap">
+    <div class="instr-page-card">
+      <div class="ipc-header">
+        <h2>2025 UTME — Examination Instructions</h2>
+        <p>Read all instructions carefully before starting your examination. You will not be able to return to this page once the exam begins.</p>
+      </div>
+      <div class="ipc-body">
+        <div class="instr-block">
+          <h3>General Information</h3>
+          <ol>
+            <li><div class="li-num">1</div>This examination consists of <strong>4 subjects</strong> with <strong>40 questions each</strong>, totalling 160 questions.</li>
+            <li><div class="li-num">2</div>The total time allowed is <strong>1 hour 30 minutes (90 minutes)</strong>. The timer begins immediately when you click "Start Examination".</li>
+            <li><div class="li-num">3</div>Each correct answer scores <strong>1 mark</strong>. There is <strong>no negative marking</strong> for wrong answers.</li>
+            <li><div class="li-num">4</div>You may answer questions in any order and navigate between subjects freely.</li>
+            <li><div class="li-num">5</div>When time expires, the examination is automatically submitted. You cannot continue after submission.</li>
+          </ol>
+        </div>
+        <div class="instr-block">
+          <h3>How to Answer Questions</h3>
+          <ul>
+            <li><div class="li-dot"></div>Click on your chosen option (A, B, C, or D) to select it. It will be highlighted in green.</li>
+            <li><div class="li-dot"></div>You can change your answer at any time before submission by clicking a different option.</li>
+            <li><div class="li-dot"></div>Use the <strong>Next</strong> and <strong>Previous</strong> buttons to navigate between questions.</li>
+            <li><div class="li-dot"></div>Use the <strong>Question Navigator</strong> panel on the right to jump directly to any question.</li>
+            <li><div class="li-dot"></div>Use the <strong>Flag</strong> button to mark a question for later review. Flagged questions appear in orange on the navigator.</li>
+          </ul>
+        </div>
+        <div class="instr-block">
+          <h3>Submission Rules</h3>
+          <ul>
+            <li><div class="li-dot"></div>You may submit before time expires by clicking the <strong>"Submit Exam"</strong> button.</li>
+            <li><div class="li-dot"></div>A confirmation dialog will appear. Review it carefully before confirming submission.</li>
+            <li><div class="li-dot"></div>Once submitted, you <strong>cannot</strong> return to the examination.</li>
+            <li><div class="li-dot"></div>Unanswered questions will be marked as wrong.</li>
+          </ul>
+        </div>
+        <div class="warning-box">
+          <div class="wi">⚠️</div>
+          <div><strong>Malpractice Warning:</strong> Any form of examination malpractice is a criminal offence punishable by law. This includes: communicating with other candidates, using unauthorized materials, or manipulating the system. JAMB reserves the right to cancel results of any candidate found engaged in malpractice.</div>
+        </div>
+      </div>
+      <div class="ipc-footer">
+        <div class="time-display">⏱ Exam Duration: <strong>90 minutes</strong></div>
+        <label class="agree-row">
+          <input type="checkbox" id="agreeCheck"> &nbsp;I have read and understood all instructions above
+        </label>
+        <button class="btn-start" id="startBtn" disabled onclick="startExam()">Start Examination →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 5: EXAM ═══ -->
+<div class="page" id="page-exam">
+  <div class="exam-header">
+    <div class="eh-left">
+      <div class="eh-logo">🦅</div>
+      <div class="eh-brand">JAMB <span>UTME 2025</span></div>
+    </div>
+    <div class="eh-center">
+      <div class="eh-timer" id="examTimer">01:30:00</div>
+    </div>
+    <div class="eh-right">
+      <div class="candidate-chip">ADEYEMI O.T.</div>
+      <div class="candidate-chip" id="seatChip">A-047</div>
+    </div>
+  </div>
+
+  <div class="subject-bar" id="subjectBar"></div>
+
+  <div class="exam-body">
+    <!-- Question Panel -->
+    <div>
+      <div class="q-card">
+        <div class="q-meta">
+          <span class="q-pill" id="qPill">Question 1 of 40</span>
+          <span class="q-subj-tag" id="qTag">Mathematics</span>
+        </div>
+        <div class="q-body" id="qBody"></div>
+        <div class="options-list" id="optsList"></div>
+        <div class="exp-box" id="expBox"></div>
+        <div class="q-nav-row">
+          <button class="btn-nav btn-prev2" onclick="navigate(-1)">◀ Previous</button>
+          <div style="display:flex;gap:8px">
+            <button class="btn-nav btn-flag2" id="flagBtn" onclick="toggleFlag()">🚩 Flag</button>
+            <button class="btn-nav btn-end" onclick="openModal()">Submit Exam</button>
+          </div>
+          <button class="btn-nav btn-next2" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="side-panel">
+      <div class="side-card">
+        <h4>Exam Progress</h4>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+          <div class="progress-nums"><span id="progAns">0 answered</span><span id="progTotal">80 total</span></div>
+        </div>
+        <div class="mini-stats">
+          <div class="ms"><div class="mv" id="msAns" style="color:var(--green)">0</div><div class="ml">Answered</div></div>
+          <div class="ms"><div class="mv" id="msFlg" style="color:#e67e22">0</div><div class="ml">Flagged</div></div>
+          <div class="ms"><div class="mv" id="msLeft" style="color:var(--grey3)">80</div><div class="ml">Left</div></div>
+        </div>
+        <div class="legend-list">
+          <div class="legend-row"><div class="leg-box" style="background:var(--green)"></div>Answered</div>
+          <div class="legend-row"><div class="leg-box" style="background:#e67e22"></div>Flagged</div>
+          <div class="legend-row"><div class="leg-box" style="background:var(--yellow)"></div>Current</div>
+          <div class="legend-row"><div class="leg-box" style="background:var(--grey);border:1.5px solid #ccc"></div>Not Answered</div>
+        </div>
+      </div>
+      <div class="side-card">
+        <h4>Question Navigator — <span id="navSubjLabel">Mathematics</span></h4>
+        <div class="q-grid" id="qGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE 6: RESULT ═══ -->
+<div class="page" id="page-result">
+  <div class="login-header">
+    <div class="logo-sm">🦅 &nbsp;JAMB <span>&nbsp;CBT Portal</span></div>
+    <div style="font-size:.78rem;color:rgba(255,255,255,.6)">Examination Completed — Official Result</div>
+  </div>
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="rc-header">
+        <div class="rch-logo">🎓</div>
+        <h2>2025 UTME — Examination Result</h2>
+        <p>ADEYEMI OLUWASEUN TAIWO &nbsp;|&nbsp; Reg: 20251234567AB &nbsp;|&nbsp; Date: 30-Mar-2025</p>
+      </div>
+      <div class="rc-body">
+        <div class="score-hero">
+          <div class="score-circle">
+            <div class="sc-val" id="rcScore">0</div>
+            <div class="sc-max">out of 400</div>
+          </div>
+          <div class="score-label">Estimated JAMB Score</div>
+          <div class="score-grade" id="rcGrade">—</div>
+        </div>
+
+        <div class="score-bar-row">
+          <div class="sb-label"><span>Mathematics</span><span id="mathScoreLabel">0/40</span></div>
+          <div class="sb"><div class="sbf sbf-m" id="mathBar" style="width:0%"></div></div>
+          <div class="sb-label"><span>Chemistry</span><span id="chemScoreLabel">0/40</span></div>
+          <div class="sb"><div class="sbf sbf-c" id="chemBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="score-grid">
+          <div class="sg"><div class="sgv" id="sgCorrect">0</div><div class="sgl">Correct</div></div>
+          <div class="sg"><div class="sgv" id="sgWrong" style="color:var(--red)">0</div><div class="sgl">Wrong</div></div>
+          <div class="sg"><div class="sgv" id="sgSkipped" style="color:var(--grey3)">0</div><div class="sgl">Skipped</div></div>
+          <div class="sg"><div class="sgv" id="sgAccuracy">0%</div><div class="sgl">Accuracy</div></div>
+        </div>
+
+        <div class="performance-msg" id="perfMsg"></div>
+      </div>
+      <div class="rc-footer">
+        <button class="btn-home2" onclick="goHome()">🏠 Return Home</button>
+        <button class="btn-review" onclick="reviewMode()">📖 Review Answers</button>
+        <button class="btn-retry" onclick="retryExam()">🔄 Practice Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal-box">
+    <div class="mi">📋</div>
+    <h2>Submit Examination?</h2>
+    <p id="modalMsg"></p>
+    <div class="modal-btns">
+      <button class="mb-cancel" onclick="closeModal()">← Go Back</button>
+      <button class="mb-confirm" onclick="submitExam()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  QUESTION BANK — 40 Maths + 40 Chemistry
+// ═══════════════════════════════════════════════
+const QB = {
+  maths: [
+    {t:"If <span class='math'>2x + 3 = 11</span>, what is the value of <span class='math'>x</span>?",o:["2","3","4","5"],a:2,e:"2x + 3 = 11 → 2x = 8 → <strong>x = 4</strong>"},
+    {t:"Find the gradient of the line <span class='math'>3y + 6x = 9</span>.",o:["2","−2","3","−3"],a:1,e:"Rearrange: y = −2x + 3. <strong>Gradient = −2</strong>"},
+    {t:"Simplify: <span class='math'>log₁₀ 1000</span>",o:["1","2","3","4"],a:2,e:"log₁₀ 10³ = <strong>3</strong>"},
+    {t:"If a circle has radius <span class='math'>7 cm</span>, what is its area? (π = 22/7)",o:["44 cm²","154 cm²","77 cm²","308 cm²"],a:1,e:"A = πr² = (22/7)×49 = <strong>154 cm²</strong>"},
+    {t:"What is <span class='math'>5! ÷ 3!</span>?",o:["10","20","30","60"],a:1,e:"120 ÷ 6 = <strong>20</strong>"},
+    {t:"Solve: <span class='math'>x² − 5x + 6 = 0</span>",o:["x = 1, 6","x = 2, 3","x = −2, −3","x = 1, −6"],a:1,e:"(x−2)(x−3) = 0 → <strong>x = 2 or 3</strong>"},
+    {t:"The sum of the first n terms of an AP is <span class='math'>Sₙ = 3n² + 2n</span>. What is the 4th term?",o:["23","25","27","29"],a:0,e:"T₄ = S₄ − S₃ = 56 − 33 = <strong>23</strong>"},
+    {t:"Convert <span class='math'>0.375</span> to a fraction in lowest terms.",o:["3/8","1/4","5/8","7/16"],a:0,e:"375/1000 = <strong>3/8</strong>"},
+    {t:"If <span class='math'>P={2,3,5,7}</span> and <span class='math'>Q={1,2,3,4}</span>, what is <span class='math'>P ∩ Q</span>?",o:["{2, 3}","{1,2,3,5,7}","{5,7}","{}"],a:0,e:"Common elements: <strong>{2, 3}</strong>"},
+    {t:"A car travels <span class='math'>120 km</span> in <span class='math'>2 hours</span>. Average speed?",o:["40 km/h","50 km/h","60 km/h","80 km/h"],a:2,e:"Speed = 120 ÷ 2 = <strong>60 km/h</strong>"},
+    {t:"What is <span class='math'>sin 30° + cos 60°</span>?",o:["0","0.5","1","1.5"],a:2,e:"0.5 + 0.5 = <strong>1</strong>"},
+    {t:"Express <span class='math'>0.00045</span> in standard form.",o:["4.5 × 10⁻⁴","45 × 10⁻⁵","4.5 × 10⁴","0.45 × 10⁻³"],a:0,e:"<strong>4.5 × 10⁻⁴</strong>"},
+    {t:"Find the median of: <span class='math'>4, 7, 2, 9, 5, 1, 8</span>",o:["4","5","6","7"],a:1,e:"Sorted: 1,2,4,<strong>5</strong>,7,8,9 → median = <strong>5</strong>"},
+    {t:"Differentiate <span class='math'>y = 3x² + 4x − 7</span>",o:["6x + 4","6x − 4","3x + 4","6x"],a:0,e:"dy/dx = <strong>6x + 4</strong>"},
+    {t:"Polygon with interior angle sum <span class='math'>1080°</span> — how many sides?",o:["6","7","8","9"],a:2,e:"(n−2)×180 = 1080 → n = <strong>8</strong>"},
+    {t:"Evaluate: <span class='math'>∫(4x + 1)dx</span>",o:["4x² + x + C","2x² + x + C","4x + C","2x + 1 + C"],a:1,e:"<strong>2x² + x + C</strong>"},
+    {t:"Probability of rain is 0.3. Probability of NO rain?",o:["0.3","0.7","0.5","1.3"],a:1,e:"1 − 0.3 = <strong>0.7</strong>"},
+    {t:"Simplify: <span class='math'>(2³)² ÷ 2⁴</span>",o:["4","8","2","16"],a:0,e:"2⁶ ÷ 2⁴ = 2² = <strong>4</strong>"},
+    {t:"Triangle sides 3, 4, 5. What type?",o:["Obtuse","Acute","Right-angled","Isosceles"],a:2,e:"3² + 4² = 25 = 5² → <strong>Right-angled</strong>"},
+    {t:"HCF of 48 and 36?",o:["6","9","12","18"],a:2,e:"Highest common factor = <strong>12</strong>"},
+    {t:"Roots of x²+bx+c=0 are 2 and −3. Find b.",o:["−1","1","5","−5"],a:1,e:"Sum = 2+(−3) = −1 = −b → <strong>b = 1</strong>"},
+    {t:"Evaluate: <span class='math'>lim(x→2) (x²−4)/(x−2)</span>",o:["0","2","4","Undefined"],a:2,e:"(x+2)(x−2)/(x−2) = x+2 → at x=2: <strong>4</strong>"},
+    {t:"How many ways can 5 students be arranged in a row?",o:["60","100","120","150"],a:2,e:"5! = <strong>120</strong>"},
+    {t:"What is <span class='math'>tan 45°</span>?",o:["0","0.5","√3","1"],a:3,e:"tan 45° = <strong>1</strong>"},
+    {t:"Find the range of <span class='math'>3, 8, 5, 12, 7, 2</span>.",o:["8","9","10","12"],a:2,e:"12 − 2 = <strong>10</strong>"},
+    {t:"Trader buys for ₦4,000 sells for ₦5,000. % profit?",o:["20%","25%","30%","50%"],a:1,e:"(1000/4000)×100 = <strong>25%</strong>"},
+    {t:"Simplify <span class='math'>√75 − √48</span>.",o:["√3","3√3","2√3","√27"],a:0,e:"5√3 − 4√3 = <strong>√3</strong>"},
+    {t:"Solve: <span class='math'>y = 2x+3</span> and <span class='math'>y = x+5</span>. Find x.",o:["1","2","3","4"],a:1,e:"2x+3 = x+5 → <strong>x = 2</strong>"},
+    {t:"Compound interest on ₦5,000 at 10% p.a. for 2 years?",o:["₦1,000","₦1,050","₦1,250","₦1,500"],a:1,e:"A = 5000×1.21 = 6050; CI = <strong>₦1,050</strong>"},
+    {t:"Mean of 5 numbers is 8. Four are 6,7,9,10. Find fifth.",o:["7","8","9","10"],a:1,e:"Sum = 40; 40−32 = <strong>8</strong>"},
+    {t:"Value of <span class='math'>2³ + 3² − 4¹</span>?",o:["13","15","17","19"],a:0,e:"8 + 9 − 4 = <strong>13</strong>"},
+    {t:"Bag: 5 red, 3 blue balls. P(red) = ?",o:["3/8","5/8","5/3","1/2"],a:1,e:"P(red) = <strong>5/8</strong>"},
+    {t:"Side opposite the right angle in a right triangle?",o:["Adjacent","Opposite","Hypotenuse","Base"],a:2,e:"The <strong>hypotenuse</strong> is opposite the right angle."},
+    {t:"Solve: <span class='math'>3ˣ = 81</span>",o:["2","3","4","5"],a:2,e:"81 = 3⁴ → <strong>x = 4</strong>"},
+    {t:"Image of (2,3) reflected in the y-axis?",o:["(−2, 3)","(2, −3)","(−2, −3)","(3, 2)"],a:0,e:"(x,y) → (−x,y): <strong>(−2, 3)</strong>"},
+    {t:"Expand <span class='math'>(x + 3)²</span>.",o:["x²+6x+9","x²+3x+9","x²+9","x²+6x+6"],a:0,e:"<strong>x² + 6x + 9</strong>"},
+    {t:"Area of trapezium, parallel sides 6cm & 10cm, height 4cm?",o:["24 cm²","32 cm²","40 cm²","64 cm²"],a:1,e:"½(6+10)×4 = <strong>32 cm²</strong>"},
+    {t:"Solve: <span class='math'>|2x − 1| = 5</span>",o:["x=3 only","x=−2 only","x=3 or x=−2","x=2 or x=−3"],a:2,e:"2x−1=5→x=3; 2x−1=−5→x=−2. <strong>x=3 or −2</strong>"},
+    {t:"Volume of cylinder, radius 3cm, height 7cm. (π=22/7)",o:["66 cm³","132 cm³","198 cm³","264 cm³"],a:2,e:"π×9×7 = 22×9 = <strong>198 cm³</strong>"},
+    {t:"If A={1,2,3,4,5} and B={3,4,5,6,7}, find A∪B.",o:["{3,4,5}","{1,2,6,7}","{1,2,3,4,5,6,7}","{1,2,3,4,5}"],a:2,e:"All elements combined: <strong>{1,2,3,4,5,6,7}</strong>"}
+  ],
+  chemistry: [
+    {t:"Chemical symbol for Gold?",o:["Go","Gd","Au","Ag"],a:2,e:"From Latin 'Aurum' → <strong>Au</strong>"},
+    {t:"Neutral Carbon atom has how many electrons?",o:["4","6","8","12"],a:1,e:"Atomic number 6 → <strong>6 electrons</strong>"},
+    {t:"Which is NOT a noble gas?",o:["Helium","Neon","Nitrogen","Argon"],a:2,e:"<strong>Nitrogen (N₂)</strong> is a diatomic gas, not noble."},
+    {t:"pH of neutral solution at 25°C?",o:["0","7","10","14"],a:1,e:"Neutral pH = <strong>7</strong>"},
+    {t:"Molecular formula of water?",o:["HO","H₂O₂","H₂O","HO₂"],a:2,e:"<strong>H₂O</strong> — 2 hydrogen + 1 oxygen"},
+    {t:"Substance that is oxidized:",o:["Gains electrons","Loses electrons","Gains protons","Loses protons"],a:1,e:"Oxidation = <strong>Loss of electrons</strong> (OIL RIG)"},
+    {t:"Bond involving sharing of electron pairs?",o:["Ionic","Hydrogen","Covalent","Metallic"],a:2,e:"<strong>Covalent bond</strong> involves sharing of electron pairs."},
+    {t:"Atomic number of Sodium (Na)?",o:["10","11","12","23"],a:1,e:"Na has <strong>11 protons</strong> → atomic number 11"},
+    {t:"Avogadro's number is approximately:",o:["3.14 × 10²³","6.02 × 10²³","1.66 × 10²⁴","9.11 × 10²³"],a:1,e:"<strong>6.022 × 10²³</strong> mol⁻¹"},
+    {t:"Gas produced when HCl reacts with Zinc?",o:["Oxygen","Chlorine","Hydrogen","Carbon dioxide"],a:2,e:"Zn + 2HCl → ZnCl₂ + <strong>H₂↑</strong>"},
+    {t:"Molar mass of NaCl?",o:["23 g/mol","35.5 g/mol","58.5 g/mol","117 g/mol"],a:2,e:"Na(23) + Cl(35.5) = <strong>58.5 g/mol</strong>"},
+    {t:"Electron configuration of Oxygen (O)?",o:["2,4","2,6","2,8","2,8,6"],a:1,e:"O (Z=8): <strong>2, 6</strong>"},
+    {t:"Example of an exothermic reaction?",o:["Photosynthesis","Dissolution of NH₄NO₃","Combustion of magnesium","Electrolysis of water"],a:2,e:"<strong>Combustion</strong> releases heat → exothermic"},
+    {t:"IUPAC name of CH₃COOH?",o:["Methanoic acid","Ethanoic acid","Propanoic acid","Butanoic acid"],a:1,e:"CH₃COOH = <strong>Ethanoic acid</strong> (acetic acid)"},
+    {t:"Property of metals?",o:["Poor conductors","Usually gaseous","High melting/boiling points","Brittle when solid"],a:2,e:"Metals have <strong>high melting and boiling points</strong>."},
+    {t:"Solid changing directly to gas is called?",o:["Evaporation","Condensation","Sublimation","Deposition"],a:2,e:"<strong>Sublimation</strong>: solid → gas (e.g., dry ice)"},
+    {t:"Valency of Aluminium (Al)?",o:["1","2","3","4"],a:2,e:"Al has 3 outer electrons → valency = <strong>3</strong>"},
+    {t:"Gas at cathode during electrolysis of dilute H₂SO₄?",o:["Oxygen","Hydrogen","Sulphur dioxide","Sulphur trioxide"],a:1,e:"H⁺ + e⁻ → ½H₂ at cathode → <strong>Hydrogen</strong>"},
+    {t:"Chemical name of CaCO₃?",o:["Calcium chloride","Calcium carbonate","Calcium oxide","Calcium hydroxide"],a:1,e:"CaCO₃ = <strong>Calcium carbonate</strong>"},
+    {t:"Law of conservation of mass states:",o:["Mass is created","Mass of reactants equals products","Energy is conserved","Volume ∝ temperature"],a:1,e:"<strong>Mass of reactants = mass of products</strong>"},
+    {t:"Oxidation state of Sulphur in H₂SO₄?",o:["+2","+4","+6","−2"],a:2,e:"2(+1) + S + 4(−2) = 0 → S = <strong>+6</strong>"},
+    {t:"Which group contains alkali metals?",o:["Group 0","Group I","Group II","Group VII"],a:1,e:"<strong>Group I (IA)</strong>: Li, Na, K, Rb, Cs, Fr"},
+    {t:"Acid + Base reaction is called?",o:["Oxidation","Reduction","Neutralisation","Precipitation"],a:2,e:"Acid + Base → Salt + Water = <strong>Neutralisation</strong>"},
+    {t:"Allotrope of carbon used as lubricant?",o:["Diamond","Graphite","Fullerene","Charcoal"],a:1,e:"<strong>Graphite</strong> layers slide — used as lubricant"},
+    {t:"Number of moles in 11g of CO₂ (C=12, O=16)?",o:["0.25 mol","0.5 mol","1 mol","2 mol"],a:0,e:"Molar mass CO₂ = 44. 11/44 = <strong>0.25 mol</strong>"},
+    {t:"Which is a greenhouse gas?",o:["Nitrogen","Oxygen","Carbon dioxide","Argon"],a:2,e:"<strong>CO₂</strong> is a major greenhouse gas"},
+    {t:"Type of reaction: 2Mg + O₂ → 2MgO?",o:["Decomposition","Displacement","Combination (Synthesis)","Neutralisation"],a:2,e:"Two → one product: <strong>Combination/Synthesis</strong>"},
+    {t:"Liquid to gas at boiling point is called?",o:["Fusion","Sublimation","Vaporisation","Condensation"],a:2,e:"<strong>Vaporisation</strong> (boiling)"},
+    {t:"Which is a strong acid?",o:["Ethanoic acid","Carbonic acid","Hydrochloric acid (HCl)","Nitrous acid"],a:2,e:"<strong>HCl</strong> fully dissociates → strong acid"},
+    {t:"1 amu is based on 1/12 mass of which atom?",o:["Hydrogen-1","Oxygen-16","Carbon-12","Nitrogen-14"],a:2,e:"1 amu = 1/12 mass of <strong>Carbon-12</strong>"},
+    {t:"Product of: Na₂CO₃ + 2HCl → ?",o:["NaCl+H₂O+CO₂","2NaCl+H₂O+CO₂","Na₂Cl+H₂CO₃","2NaCl+H₂CO₃"],a:1,e:"Na₂CO₃ + 2HCl → <strong>2NaCl + H₂O + CO₂</strong>"},
+    {t:"Most reactive metal?",o:["Copper","Iron","Zinc","Potassium"],a:3,e:"Reactivity series: <strong>K</strong> is most reactive"},
+    {t:"Colour litmus turns in acid?",o:["Blue","Red","Green","Yellow"],a:1,e:"Acid turns blue litmus <strong>Red</strong>"},
+    {t:"Shape of water molecule (H₂O)?",o:["Linear","Tetrahedral","Trigonal planar","Bent (V-shaped)"],a:3,e:"2 bonding pairs + 2 lone pairs → <strong>Bent/V-shaped</strong>"},
+    {t:"Isotopes have same:",o:["Mass number","Number of neutrons","Atomic number","Outer electrons"],a:2,e:"Same <strong>atomic number</strong> (protons), different neutrons"},
+    {t:"Gas with highest % in atmosphere?",o:["Oxygen (O₂)","Carbon dioxide","Nitrogen (N₂)","Argon"],a:2,e:"<strong>Nitrogen ≈ 78%</strong> of atmosphere"},
+    {t:"Empirical formula of glucose (C₆H₁₂O₆)?",o:["CHO","CH₂O","C₂H₄O₂","C₃H₆O₃"],a:1,e:"Ratio C:H:O = 1:2:1 → <strong>CH₂O</strong>"},
+    {t:"Which is a physical change?",o:["Burning of wood","Rusting of iron","Melting of ice","Fermentation of sugar"],a:2,e:"<strong>Melting of ice</strong>: no new substance formed → physical"},
+    {t:"Reaction rate increased by?",o:["Decreasing temperature","Decreasing concentration","Using a catalyst","Increasing particle size"],a:2,e:"<strong>Catalyst</strong> lowers activation energy → faster reaction"},
+    {t:"Gases combine in simple volume ratios — which law?",o:["Boyle's law","Gay-Lussac's law","Avogadro's law","Charles's law"],a:1,e:"<strong>Gay-Lussac's Law</strong> of combining volumes"}
+  ]
+};
+
+// ═══════════════════════════════════════════════
+//  SUBJECTS CONFIG
+// ═══════════════════════════════════════════════
+const SUBJECTS = [
+  {key:'maths',label:'Mathematics'},
+  {key:'chemistry',label:'Chemistry'}
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let curSubj = 'maths';
+let curIdx = 0;
+let submitted = false;
+let reviewMode_on = false;
+let timerSec = 90*60;
+let timerInt = null;
+
+let state = {};
+SUBJECTS.forEach(s => {
+  state[s.key] = {
+    answers: new Array(QB[s.key].length).fill(-1),
+    flags: new Array(QB[s.key].length).fill(false)
+  };
+});
+
+// ═══════════════════════════════════════════════
+//  PAGE NAV
+// ═══════════════════════════════════════════════
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+}
+
+function goHome(){
+  submitted=false; reviewMode_on=false;
+  clearInterval(timerInt);
+  SUBJECTS.forEach(s=>{
+    state[s.key].answers=new Array(QB[s.key].length).fill(-1);
+    state[s.key].flags=new Array(QB[s.key].length).fill(false);
+  });
+  timerSec=90*60;
+  goTo('home');
+}
+
+// ═══════════════════════════════════════════════
+//  LOGIN
+// ═══════════════════════════════════════════════
+function doLogin(){
+  const reg=document.getElementById('regInput').value.trim();
+  const pin=document.getElementById('pinInput').value.trim();
+  const cap=document.getElementById('captchaCheck').checked;
+  if(!reg){alert('Please enter your Registration Number');return}
+  if(!pin||pin.length<4){alert('Please enter your 4-digit profile code');return}
+  if(!cap){alert('Please confirm the CAPTCHA checkbox');return}
+  showLoader(()=>goTo('verify'));
+}
+
+// ═══════════════════════════════════════════════
+//  LOADER
+// ═══════════════════════════════════════════════
+function showLoader(cb,ms=1800){
+  const l=document.getElementById('loader');
+  l.classList.remove('hidden');
+  l.innerHTML=`
+    <div class="loader-logo">🦅</div>
+    <div class="loader-text">Joint Admissions and Matriculation Board</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-sub">Authenticating candidate... please wait</div>
+  `;
+  setTimeout(()=>{l.classList.add('hidden');cb();},ms);
+}
+
+// ═══════════════════════════════════════════════
+//  PROFILE CONFIRM
+// ═══════════════════════════════════════════════
+document.getElementById('profileConfirm').addEventListener('change',function(){
+  document.getElementById('proceedBtn').disabled=!this.checked;
+});
+
+// ═══════════════════════════════════════════════
+//  INSTRUCTIONS
+// ═══════════════════════════════════════════════
+document.getElementById('agreeCheck').addEventListener('change',function(){
+  document.getElementById('startBtn').disabled=!this.checked;
+});
+
+function startExam(){
+  showLoader(()=>{
+    goTo('exam');
+    buildSubjectBar();
+    renderExam();
+    startTimer();
+  },1500);
+}
+
+// ═══════════════════════════════════════════════
+//  TIMER
+// ═══════════════════════════════════════════════
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    if(submitted){clearInterval(timerInt);return}
+    timerSec--;
+    const h=String(Math.floor(timerSec/3600)).padStart(2,'0');
+    const m=String(Math.floor((timerSec%3600)/60)).padStart(2,'0');
+    const s=String(timerSec%60).padStart(2,'0');
+    const el=document.getElementById('examTimer');
+    el.textContent=`${h}:${m}:${s}`;
+    el.className='eh-timer'+(timerSec<=300?' danger':timerSec<=600?' warn':'');
+    if(timerSec<=0){clearInterval(timerInt);submitExam();}
+  },1000);
+}
+
+// ═══════════════════════════════════════════════
+//  BUILD SUBJECT BAR
+// ═══════════════════════════════════════════════
+function buildSubjectBar(){
+  const bar=document.getElementById('subjectBar');
+  bar.innerHTML='';
+  SUBJECTS.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='subj-tab'+(i===0?' active':'');
+    d.id='tab-'+s.key;
+    d.innerHTML=`${s.label}<span class="sc" id="sc-${s.key}">0</span>`;
+    d.onclick=()=>switchSubject(s.key);
+    bar.appendChild(d);
+  });
+}
+
+function switchSubject(key){
+  curSubj=key; curIdx=0;
+  document.querySelectorAll('.subj-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+key).classList.add('active');
+  document.getElementById('navSubjLabel').textContent=SUBJECTS.find(s=>s.key===key).label;
+  renderExam();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER EXAM
+// ═══════════════════════════════════════════════
+function renderExam(){
+  const qs=QB[curSubj];
+  const q=qs[curIdx];
+  const ans=state[curSubj].answers[curIdx];
+  const flagged=state[curSubj].flags[curIdx];
+  const n=qs.length;
+
+  document.getElementById('qPill').textContent=`Question ${curIdx+1} of ${n}`;
+  document.getElementById('qTag').textContent=SUBJECTS.find(s=>s.key===curSubj).label;
+  document.getElementById('qBody').innerHTML=q.t;
+
+  const optsList=document.getElementById('optsList');
+  optsList.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='opt'+(submitted?' disabled':'');
+    if(submitted){
+      if(i===q.a) d.classList.add('correct');
+      else if(i===ans&&i!==q.a) d.classList.add('wrong');
+    } else {
+      if(i===ans) d.classList.add('selected');
+    }
+    d.innerHTML=`<div class="opt-l">${['A','B','C','D'][i]}</div><span>${opt}</span>`;
+    if(!submitted) d.onclick=()=>selectAns(i);
+    optsList.appendChild(d);
+  });
+
+  const expBox=document.getElementById('expBox');
+  expBox.innerHTML=q.e;
+  expBox.className='exp-box'+(submitted?' show':'');
+
+  // Flag button
+  const fb=document.getElementById('flagBtn');
+  fb.textContent=flagged?'🚩 Flagged':'🚩 Flag';
+  fb.className='btn-nav btn-flag2'+(flagged?' on':'');
+
+  // Next button
+  document.getElementById('nextBtn').textContent=curIdx===n-1?'Finish ▶':'Next ▶';
+
+  renderGrid();
+  renderSideStats();
+  renderSubjectCounts();
+}
+
+function selectAns(i){
+  if(submitted) return;
+  state[curSubj].answers[curIdx]=i;
+  renderExam();
+}
+
+function navigate(d){
+  const n=QB[curSubj].length;
+  curIdx=Math.max(0,Math.min(n-1,curIdx+d));
+  renderExam();
+}
+
+function toggleFlag(){
+  if(submitted) return;
+  state[curSubj].flags[curIdx]=!state[curSubj].flags[curIdx];
+  renderExam();
+}
+
+function renderGrid(){
+  const grid=document.getElementById('qGrid');
+  grid.innerHTML='';
+  QB[curSubj].forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='qb';
+    b.textContent=i+1;
+    if(i===curIdx) b.classList.add('cur');
+    else if(state[curSubj].flags[i]) b.classList.add('flg');
+    else if(state[curSubj].answers[i]!==-1) b.classList.add('ans');
+    b.onclick=()=>{curIdx=i;renderExam()};
+    grid.appendChild(b);
+  });
+}
+
+function renderSideStats(){
+  let totalAns=0,totalFlg=0,totalQ=0;
+  SUBJECTS.forEach(s=>{
+    totalAns+=state[s.key].answers.filter(a=>a!==-1).length;
+    totalFlg+=state[s.key].flags.filter(Boolean).length;
+    totalQ+=QB[s.key].length;
+  });
+  const pct=Math.round((totalAns/totalQ)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progAns').textContent=totalAns+' answered';
+  document.getElementById('progTotal').textContent=totalQ+' total';
+  document.getElementById('msAns').textContent=totalAns;
+  document.getElementById('msFlg').textContent=totalFlg;
+  document.getElementById('msLeft').textContent=totalQ-totalAns;
+}
+
+function renderSubjectCounts(){
+  SUBJECTS.forEach(s=>{
+    const el=document.getElementById('sc-'+s.key);
+    if(el) el.textContent=state[s.key].answers.filter(a=>a!==-1).length;
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  SUBMIT MODAL
+// ═══════════════════════════════════════════════
+function openModal(){
+  let totalAns=0,totalQ=0;
+  SUBJECTS.forEach(s=>{
+    totalAns+=state[s.key].answers.filter(a=>a!==-1).length;
+    totalQ+=QB[s.key].length;
+  });
+  const unanswered=totalQ-totalAns;
+  document.getElementById('modalMsg').innerHTML=
+    `You have answered <strong>${totalAns}</strong> of <strong>${totalQ}</strong> questions.<br>
+     <span style="color:${unanswered>0?'#c0392b':'#27ae60'}">${unanswered} question(s) unanswered.</span><br><br>
+     This action is <strong>irreversible</strong>. Are you sure you want to submit?`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+// ═══════════════════════════════════════════════
+//  SUBMIT EXAM
+// ═══════════════════════════════════════════════
+function submitExam(){
+  submitted=true;
+  clearInterval(timerInt);
+  closeModal();
+
+  let mathsScore=0,chemScore=0;
+  QB.maths.forEach((q,i)=>{if(state.maths.answers[i]===q.a)mathsScore++});
+  QB.chemistry.forEach((q,i)=>{if(state.chemistry.answers[i]===q.a)chemScore++});
+
+  const total=mathsScore+chemScore;
+  const totalQ=QB.maths.length+QB.chemistry.length;
+  const answered=SUBJECTS.map(s=>state[s.key].answers.filter(a=>a!==-1).length).reduce((a,b)=>a+b,0);
+  const skipped=totalQ-answered;
+  const wrong=answered-total;
+  const pct=Math.round((total/totalQ)*100);
+  const jambScore=Math.round(total*(400/totalQ));
+
+  // Grade
+  let grade,gClass,msg,icon;
+  if(pct>=80){grade='Grade A — Excellent';gClass='grade-A';msg='Outstanding performance! You are an excellent candidate.';icon='🏆'}
+  else if(pct>=65){grade='Grade B — Very Good';gClass='grade-B';msg='Very good result. Keep it up and review weak areas.';icon='🎯'}
+  else if(pct>=50){grade='Grade C — Credit';gClass='grade-C';msg='Fair performance. Focus more on revision and practice.';icon='📚'}
+  else{grade='Grade F — Below Average';gClass='grade-F';msg='You need significant improvement. Practice more regularly.';icon='💪'}
+
+  // Populate result page
+  document.getElementById('rcScore').textContent=jambScore;
+  const gEl=document.getElementById('rcGrade');
+  gEl.textContent=grade; gEl.className='score-grade '+gClass;
+
+  document.getElementById('mathScoreLabel').textContent=mathsScore+'/40';
+  document.getElementById('chemScoreLabel').textContent=chemScore+'/40';
+  document.getElementById('mathBar').style.width=(mathsScore/40*100)+'%';
+  document.getElementById('chemBar').style.width=(chemScore/40*100)+'%';
+
+  document.getElementById('sgCorrect').textContent=total;
+  document.getElementById('sgWrong').textContent=wrong;
+  document.getElementById('sgSkipped').textContent=skipped;
+  document.getElementById('sgAccuracy').textContent=(answered>0?Math.round((total/answered)*100):0)+'%';
+
+  document.getElementById('perfMsg').innerHTML=`
+    <div class="pm-icon">${icon}</div>
+    <h3>${grade.split('—')[1].trim()}</h3>
+    <p>${msg}<br>Your estimated JAMB score is <strong>${jambScore}/400</strong>. Most universities require a minimum of 180.</p>
+  `;
+
+  goTo('result');
+}
+
+function reviewMode(){
+  reviewed=true;
+  curSubj='maths'; curIdx=0;
+  goTo('exam');
+  buildSubjectBar();
+  renderExam();
+}
+
+function retryExam(){
+  submitted=false;
+  SUBJECTS.forEach(s=>{
+    state[s.key].answers=new Array(QB[s.key].length).fill(-1);
+    state[s.key].flags=new Array(QB[s.key].length).fill(false);
+  });
+  timerSec=90*60;
+  curSubj='maths'; curIdx=0;
+  goTo('instructions');
+  document.getElementById('agreeCheck').checked=false;
+  document.getElementById('startBtn').disabled=true;
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hidden');
+    goTo('home');
+  },2000);
+});
+</script>
+</body>
+</html>
